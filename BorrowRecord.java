@@ -3,6 +3,7 @@ public class BorrowRecord {
     private int recordID;
     private Member member;
     private Book book;
+    private int bookNumber;
     private String borrowDate;
     private String returnDate;
 
@@ -10,6 +11,7 @@ public class BorrowRecord {
         this.recordID = recordID;
         this.member = member;
         this.book = book;
+        this.bookNumber = book.getBookNumber();
         this.borrowDate = borrowDate;
         this.returnDate = null;
     }
@@ -20,6 +22,19 @@ public class BorrowRecord {
 
     public Member getMember() {
         return member;
+    }
+
+    public BorrowRecord(int recordID, Member member, int bookNumber, String borrowDate) {
+        this.recordID = recordID;
+        this.member = member;
+        this.bookNumber = bookNumber;
+        this.borrowDate = borrowDate;
+        this.book = null;
+        this.returnDate = null;
+    }
+
+    public int getBookNumber() {
+        return bookNumber;
     }
 
     public Book getBook() {
@@ -44,13 +59,13 @@ public class BorrowRecord {
 
     public String toFileString() {
         String savedReturnDate = returnDate == null ? "Not Returned" : returnDate;
-        return recordID + "," + member.getID() + "," + book.getBookNumber() + "," + borrowDate + "," + savedReturnDate;
+        return recordID + "," + member.getID() + "," + bookNumber + "," + borrowDate + "," + savedReturnDate;
     }
 
     public String toString() {
         return "Record ID: " + recordID +
                 " | Member ID: " + member.getID() +
-                " | Book Number: " + book.getBookNumber() +
+                " | Book Number: " + bookNumber +
                 " | Borrow Date: " + borrowDate +
                 " | Status: " + (isReturned() ? "Returned" : "Borrowed");
     }

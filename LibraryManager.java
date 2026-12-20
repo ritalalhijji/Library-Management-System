@@ -36,6 +36,12 @@ public class LibraryManager {
             System.out.println("Invalid book information.");
             return;
         }
+        for (int i = 0; i < recordCount; i++) {
+            if (records[i].getBookNumber() == book.getBookNumber()) {
+                System.out.println("Book number exists in borrowing history.");
+                return;
+            }
+        }
         if (searchBooks(book.getBookNumber()) != null) {
             System.out.println("Book number already exists.");
             return;
@@ -127,7 +133,7 @@ public class LibraryManager {
     public void deleteBook(int bookNumber) {
         for (int i = 0; i < bookCount; i++) {
             if (books[i].getBookNumber() == bookNumber) {
-                if (!books[i].isAvailable() || hasRecordForBook(bookNumber)) {
+                if (!books[i].isAvailable() || hasActiveRecordForBook(bookNumber)) {
                     System.out.println("Cannot delete a borrowed book.");
                     return;
                 }
@@ -143,9 +149,9 @@ public class LibraryManager {
         System.out.println("Book not found.");
     }
 
-    private boolean hasRecordForBook(int bookNumber) {
+    private boolean hasActiveRecordForBook(int bookNumber) {
         for (int i = 0; i < recordCount; i++) {
-            if (records[i].getBook().getBookNumber() == bookNumber) return true;
+            if (!records[i].isReturned() && records[i].getBookNumber() == bookNumber) return true;
         }
         return false;
     }
@@ -319,7 +325,7 @@ public class LibraryManager {
             List<String> lines = new ArrayList<>();
             for (int i = 0; i < recordCount; i++) {
                 BorrowRecord r = records[i];
-                lines.add(r.getRecordID() + "\t" + r.getMember().getID() + "\t" + r.getBook().getBookNumber()
+                lines.add(r.getRecordID() + "\t" + r.getMember().getID() + "\t" + r.getBookNumber()
                     + "\t" + r.getBorrowDate() + "\t" + (r.isReturned() ? r.getReturnDate() : "Not Returned"));
             }
             writeLines("borrow_records.txt", lines);
@@ -379,8 +385,10 @@ public class LibraryManager {
                 if (id <= 0 || !usedRecordIDs.add(id)) throw new IllegalArgumentException("Duplicate/invalid record ID");
                 Member m = loaded.searchMember(Integer.parseInt(f[1]));
                 Book b = loaded.searchBooks(Integer.parseInt(f[2]));
-                if (m == null || b == null) throw new IllegalArgumentException("Record refers to a missing member/book");
-                BorrowRecord r = new BorrowRecord(id, m, b, f[3]);
+                if (m == null || (b == null && f[4].equals("Not Returned"))) throw new IllegalArgumentException("Record refers to a missing member/book");
+                BorrowRecord r = b == null
+                    ? new BorrowRecord(id, m, Integer.parseInt(f[2]), f[3])
+                    : new BorrowRecord(id, m, b, f[3]);
                 if (!f[4].equals("Not Returned")) r.setReturnDate(f[4]);
                 else {
                     if (!activeBooks.add(b.getBookNumber()) || !m.canBorrow())
