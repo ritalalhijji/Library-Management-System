@@ -2,41 +2,50 @@
 
 ![Java](https://img.shields.io/badge/Java-17-orange)
 ![OOP](https://img.shields.io/badge/Programming-OOP-blue)
-![Interface](https://img.shields.io/badge/Interface-CLI-lightgrey)
-![Project](https://img.shields.io/badge/Project-Academic-purple)
+![CLI](https://img.shields.io/badge/Interface-CLI-lightgrey)
+![Academic](https://img.shields.io/badge/Project-Academic-purple)
 
 ## Overview
 
 A console-based Library Management System developed in Java using Object-Oriented Programming (OOP) principles.
 
+Originally developed as a first-year academic group project at Umm Al-Qura University between January and May 2026.
+
 The system manages library operations, including book inventory, member registration, borrowing, returns, and persistent data storage.
+
+This project represents an early milestone in my software development journey and demonstrates my foundational programming knowledge during my first year of university.
 
 ## Key Features
 
 ### Book Management
+
 - Add, search, update, sort, and delete books.
 - Organize books by category.
 - Track book availability.
 - Prevent deletion of actively borrowed books.
 
 ### Member Management
+
 - Register library members.
 - Enforce unique member IDs.
 - Track active loans.
 - Limit borrowing to 10 books per member.
 
 ### Borrowing and Returns
+
 - Record borrowing and return dates.
 - Track loan status.
 - Allow book deletion after successful return.
 - Preserve borrowing history even after book deletion.
 
 ### Data Persistence
+
 - Save and reload library data.
 - Perform data consistency checks.
 - Preserve historical borrowing records across sessions.
 
 ### Authentication
+
 - Basic administrator login for educational demonstration.
 
 ## Technologies
@@ -47,10 +56,22 @@ The system manages library operations, including book inventory, member registra
 - Command-Line Interface (CLI)
 - Git and GitHub
 
+## Programming Concepts
+
+- Encapsulation
+- Inheritance
+- Constructors
+- Method Overloading
+- Exception Handling
+- Arrays
+- File I/O
+- Abstraction
+- Enumeration
+
 ## Project Structure
 
 | File | Responsibility |
-| --- | --- |
+|---|---|
 | Main.java | Application entry point and menu |
 | Auth.java | Demo authentication |
 | LibraryManager.java | Library operations and data management |
@@ -97,7 +118,7 @@ Runtime data files are excluded from Git.
 The following scenarios were manually tested:
 
 | Test Scenario | Result |
-| --- | --- |
+|---|---|
 | Java compilation | Passed |
 | Administrator login | Passed |
 | Book registration | Passed |
@@ -110,11 +131,15 @@ The following scenarios were manually tested:
 
 ## Latest Improvement
 
-December 20, 2026
+**December 20, 2026**
 
 Fixed a book deletion issue that previously prevented books with completed borrowing records from being deleted.
 
 The updated implementation allows returned books to be deleted while preserving their historical borrowing records and preventing deletion during active loans.
+
+Project documentation was also enhanced to improve readability, technical clarity, and transparency.
+
+Revisiting this early academic project reflects my continued technical growth and commitment to software maintenance, debugging, and improvement.
 
 ## Current Limitations
 
@@ -133,10 +158,27 @@ This project is an educational demonstration, not a production-ready system.
 
 ## Project Contribution
 
-Developed as a university group project.
+Originally developed as an academic group project during my first year as a Computer Science student at Umm Al-Qura University.
 
-I led the Java implementation and contributed to debugging, testing, and subsequent system improvements, with support and feedback from my teammates.
+I independently wrote the entire Java codebase and prepared the project report and documentation.
+
+My individual contributions included:
+
+- System design and Java implementation.
+- Object-oriented programming and application logic.
+- Book and member management functionality.
+- Borrowing and return operations.
+- File-based data persistence.
+- Debugging and system validation.
+- Project report and technical documentation.
+- Subsequent software maintenance and improvements.
+
+This project represents my early programming experience rather than the full extent of my current technical capabilities.
 
 ## Author
 
-Rital Hijji
+**Rital Hijji**
+
+Computer Science Student
+
+Umm Al-Qura University
